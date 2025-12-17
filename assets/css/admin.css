@@ -1,0 +1,383 @@
+/* assets/css/admin.css */
+
+/* Shared container */
+.eze-admin-wrap {
+  margin-top: 8px;
+}
+
+/* Card look similar to LearnPress */
+.eze-card {
+  background: #fff;
+  border: 1px solid #e2e4e7;
+  border-radius: 4px;
+  margin: 0 0 12px 0;
+}
+
+.eze-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f6f7f7;
+  cursor: pointer;
+  user-select: none;
+}
+
+.eze-card-header:hover {
+  background: #f0f0f1;
+}
+
+.eze-drag-handle {
+  cursor: grab;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.eze-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eze-badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e5f0ff;
+  color: #135e96;
+}
+
+.eze-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eze-toggle {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.eze-card-body {
+  display: none;
+  padding: 14px 12px 16px 12px;
+  border-top: 1px solid #e2e4e7;
+}
+
+.eze-card.open .eze-card-body {
+  display: block;
+}
+
+/* Two-column layout like LearnPress */
+.eze-cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .eze-cols { grid-template-columns: 1fr; }
+}
+
+/* Section headings */
+.eze-section-title {
+  font-weight: 600;
+  margin: 10px 0 8px 0;
+}
+
+/* Answers table */
+.eze-answers {
+  border: 1px solid #e2e4e7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.eze-answers-head {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  padding: 8px 10px;
+  background: #f6f7f7;
+  border-bottom: 1px solid #e2e4e7;
+  font-weight: 600;
+}
+
+.eze-answers-row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e4e7;
+}
+
+.eze-answers-row:last-child {
+  border-bottom: none;
+}
+
+.eze-ans-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eze-ans-left input[type="text"] {
+  width: 100%;
+}
+
+.eze-ans-right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  align-items: center;
+}
+
+.eze-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.eze-field label {
+  display: block;
+  font-weight: 600;
+  margin: 10px 0 6px 0;
+}
+
+.eze-field input[type="number"] {
+  width: 120px;
+}
+
+.eze-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 14px 0;
+}
+
+.eze-tip {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.eze-small {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Flashcard media previews */
+.eze-media-preview img {
+  max-width: 160px;
+  height: auto;
+  display: block;
+  margin-top: 6px;
+}
+
+.eze-media-preview audio {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+}
+
+
+/* =========================================================
+ * EZE LMS – Curriculum Modal (LearnPress-style)
+ * ======================================================= */
+
+.eze-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000; /* higher than wp-admin */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eze-modal.hidden {
+  display: none;
+}
+
+/* Dark overlay */
+.eze-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Modal panel */
+.eze-modal-content {
+  position: relative;
+  background: #fff;
+  width: 720px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Header */
+.eze-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.eze-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.eze-modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Tabs */
+.eze-modal-tabs {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.eze-modal-tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #f6f7f7;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.eze-modal-tabs button.active {
+  background: #fff;
+  border-bottom: 2px solid #2271b1;
+}
+
+/* Search */
+.eze-modal-search {
+  padding: 10px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.eze-modal-search input {
+  width: 100%;
+}
+
+/* Results list */
+.eze-modal-list {
+  padding: 8px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.eze-modal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #f0f0f1;
+}
+
+.eze-modal-row:hover {
+  background: #f6f7f7;
+}
+
+/* Footer */
+.eze-modal-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Prevent background scroll when modal open */
+body.eze-modal-open {
+  overflow: hidden;
+}
+
+.eze-sections {
+  background: #f6f7f7;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.eze-section {
+  margin-bottom: 16px;
+}
+
+.eze-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #e9edf2;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+
+.eze-curriculum-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+
+  background: #fff;
+  padding: 10px 12px;
+  margin-top: 8px;
+
+  border: 1px solid #e2e4e7;
+  border-radius: 4px;
+  cursor: grab;
+}
+
+.eze-curriculum-row:hover {
+  border-color: #2271b1;
+}
+
+
+.eze-curriculum-row .drag {
+  cursor: grab;
+  color: #888;
+  font-size: 16px;
+}
+
+.eze-curriculum-row .title {
+  font-weight: 500;
+}
+
+.eze-curriculum-row .type {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.eze-curriculum-row .button-link-delete {
+  color: #b32d2e;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.eze-curriculum-row .button-link-delete:hover {
+  color: #d63638;
+}
+
+.eze-curriculum-row.dragging {
+  opacity: 0.6;
+}
+

@@ -1,0 +1,37 @@
+.eze-course-settings {
+  padding: 8px 0;
+}
+
+.eze-settings-row {
+  margin-bottom: 16px;
+}
+
+.eze-settings-row label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.eze-settings-row input,
+.eze-settings-row select {
+  width: 100%;
+  max-width: 320px;
+}
+
+.eze-settings-row .description {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.eze-course-settings hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.eze-inline-fields {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
